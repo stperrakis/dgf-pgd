@@ -208,9 +208,14 @@ def load_model(name: str, args: argparse.Namespace) -> nn.Module:
     return Normalized(model)
 
 
+def use_models_dir(models_dir: Path) -> None:
+    """Cache every downloaded weight (torchvision, torch.hub) under ``models_dir``."""
+    models_dir.mkdir(parents=True, exist_ok=True)
+    torch.hub.set_dir(str(models_dir / "torch_hub"))
+
+
 def load_models(args: argparse.Namespace) -> dict[str, nn.Module]:
-    args.models_dir.mkdir(parents=True, exist_ok=True)
-    torch.hub.set_dir(str(args.models_dir / "torch_hub"))
+    use_models_dir(args.models_dir)
     names = args.models or MODELS[(args.dataset, args.family)]
     models = {}
     for name in names:

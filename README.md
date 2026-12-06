@@ -52,6 +52,22 @@ needs [RobustBench](https://github.com/RobustBench/robustbench):
 pip install git+https://github.com/RobustBench/robustbench.git
 ```
 
+### Model weights
+
+To fetch every model used in the paper in one go (32 models), run:
+
+```bash
+python download_models.py                                  # everything
+python download_models.py --dataset cifar100 --family pretrained   # a subset
+```
+
+The weights are downloaded from their original sources (torchvision,
+[pytorch-cifar-models](https://github.com/chenyaofo/pytorch-cifar-models),
+[RobustBench](https://github.com/RobustBench/robustbench)) into `models/`, which `evaluate.py`
+reads, so experiments then run offline. They are not redistributed with this repository: each
+model is subject to the license of its authors. `evaluate.py` also downloads any missing model
+on first use.
+
 ## Usage
 
 The method is self-contained in [`dgf_pgd.py`](dgf_pgd.py) and works with any classifier that
