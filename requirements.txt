@@ -1,0 +1,7 @@
+torch>=2.1
+torchvision>=0.16
+matplotlib
+pytest
+
+# Only needed for --family robustbench:
+#   pip install git+https://github.com/RobustBench/robustbench.git
