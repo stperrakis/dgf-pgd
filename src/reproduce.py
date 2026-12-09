@@ -21,9 +21,9 @@ import logging
 from collections.abc import Sequence
 from pathlib import Path
 
-from dgfpgd.config import Dataset, DatasetConfig, Family
-from dgfpgd.evaluate import default_figure_model, evaluate, run_dir
-from dgfpgd.figure import figure_stem, make_figure
+from config import Dataset, DatasetConfig, Family
+from evaluate import default_figure_model, evaluate, run_dir
+from figure import figure_stem, make_figure
 
 log = logging.getLogger(__name__)
 

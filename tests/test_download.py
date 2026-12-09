@@ -3,8 +3,8 @@ from pathlib import Path
 import pytest
 import torch
 
-from dgfpgd import download as download_module
-from dgfpgd.config import Dataset, Family, load_config
+import download as download_module
+from config import Dataset, Family, load_config
 
 CONFIGS = load_config().datasets
 

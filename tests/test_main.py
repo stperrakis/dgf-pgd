@@ -3,9 +3,9 @@ from pathlib import Path
 import pytest
 
 import main
-from dgfpgd import download as download_module
-from dgfpgd import evaluate as evaluate_module
-from dgfpgd.config import Dataset, Family, load_config
+import download as download_module
+import evaluate as evaluate_module
+from config import Dataset, Family, load_config
 
 IMAGENET = load_config().datasets[Dataset.IMAGENET]
 
@@ -140,7 +140,7 @@ def test_models_dir_given_after_the_command_reaches_evaluate(monkeypatch, tmp_pa
 
 
 def test_figure_uses_the_model_and_image_count_of_the_config(monkeypatch) -> None:
-    from dgfpgd import figure as figure_module
+    import figure as figure_module
 
     calls = []
     monkeypatch.setattr(figure_module, "make_figure", lambda **kwargs: calls.append(kwargs))
@@ -152,7 +152,7 @@ def test_figure_uses_the_model_and_image_count_of_the_config(monkeypatch) -> Non
 
 
 def test_figure_options_override_the_config(monkeypatch) -> None:
-    from dgfpgd import figure as figure_module
+    import figure as figure_module
 
     calls = []
     monkeypatch.setattr(figure_module, "make_figure", lambda **kwargs: calls.append(kwargs))
@@ -163,7 +163,7 @@ def test_figure_options_override_the_config(monkeypatch) -> None:
 
 
 def test_reproduce_runs_every_family_by_default(monkeypatch) -> None:
-    from dgfpgd import reproduce as reproduce_module
+    import reproduce as reproduce_module
 
     calls = []
     monkeypatch.setattr(reproduce_module, "reproduce", lambda **kwargs: calls.append(kwargs))
@@ -176,7 +176,7 @@ def test_reproduce_runs_every_family_by_default(monkeypatch) -> None:
 
 
 def test_reproduce_options(monkeypatch) -> None:
-    from dgfpgd import reproduce as reproduce_module
+    import reproduce as reproduce_module
 
     calls = []
     monkeypatch.setattr(reproduce_module, "reproduce", lambda **kwargs: calls.append(kwargs))
@@ -198,7 +198,7 @@ def test_reproduce_reports_an_unknown_figure(monkeypatch) -> None:
 
 
 def test_figure_of_robustbench_defaults_to_the_paper_model(monkeypatch) -> None:
-    from dgfpgd import figure as figure_module
+    import figure as figure_module
 
     calls = []
     monkeypatch.setattr(figure_module, "make_figure", lambda **kwargs: calls.append(kwargs))

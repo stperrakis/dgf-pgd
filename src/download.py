@@ -12,8 +12,8 @@ import logging
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-from dgfpgd.config import Dataset, DatasetConfig, Family
-from dgfpgd.models import load_model, use_models_dir
+from config import Dataset, DatasetConfig, Family
+from models import load_model, use_models_dir
 
 log = logging.getLogger(__name__)
 

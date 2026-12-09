@@ -6,7 +6,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
-from dgfpgd.evaluate import mean_transfer, save_results, success_rates
+from evaluate import mean_transfer, save_results, success_rates
 
 
 class Constant(nn.Module):
@@ -53,8 +53,8 @@ def test_save_results_writes_the_matrix_and_the_summary(tmp_path: Path) -> None:
 
 
 def test_run_folder_is_named_after_the_settings(tmp_path) -> None:
-    from dgfpgd.config import Dataset, Family, load_config
-    from dgfpgd.evaluate import run_dir
+    from config import Dataset, Family, load_config
+    from evaluate import run_dir
 
     imagenet = load_config().datasets[Dataset.IMAGENET]
 
@@ -64,8 +64,8 @@ def test_run_folder_is_named_after_the_settings(tmp_path) -> None:
 
 
 def test_default_figure_model_is_the_model_of_the_paper_figure() -> None:
-    from dgfpgd.config import Dataset, Family, load_config
-    from dgfpgd.evaluate import default_figure_model
+    from config import Dataset, Family, load_config
+    from evaluate import default_figure_model
 
     datasets = load_config().datasets
 

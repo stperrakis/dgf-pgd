@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from dgfpgd.config import ROOT, ConfigError, Dataset, Family, load_config
+from config import ROOT, ConfigError, Dataset, Family, load_config
 
 
 def valid_dataset() -> dict:

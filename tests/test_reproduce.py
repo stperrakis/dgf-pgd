@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from dgfpgd import reproduce as reproduce_module
-from dgfpgd.config import Dataset, Family, load_config
-from dgfpgd.evaluate import run_dir
-from dgfpgd.figure import figure_stem
+import reproduce as reproduce_module
+from config import Dataset, Family, load_config
+from evaluate import run_dir
+from figure import figure_stem
 
 IMAGENET = load_config().datasets[Dataset.IMAGENET]
 

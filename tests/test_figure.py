@@ -1,8 +1,8 @@
 import torch
 
-from dgfpgd.attack import gabor_frame
-from dgfpgd.data import sample_indices
-from dgfpgd.figure import _draw, _quality, figure_stem, gabor_spectrogram, psnr, ssim
+from attack import gabor_frame
+from data import sample_indices
+from figure import _draw, _quality, figure_stem, gabor_spectrogram, psnr, ssim
 
 
 def test_spectrogram_is_the_channel_mean_of_the_gabor_magnitudes() -> None:

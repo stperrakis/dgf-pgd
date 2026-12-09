@@ -10,7 +10,7 @@ import torchvision
 from torch.utils.data import DataLoader, Subset
 from torchvision import transforms
 
-from dgfpgd.config import ROOT, Dataset, DatasetConfig
+from config import ROOT, Dataset, DatasetConfig
 
 log = logging.getLogger(__name__)
 

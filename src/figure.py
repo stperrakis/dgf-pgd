@@ -18,11 +18,11 @@ import torchvision
 from torch import Tensor, nn
 from torch.utils.data import DataLoader, Subset
 
-from dgfpgd.attack import DGFPGD, gabor_frame
-from dgfpgd.config import Dataset, DatasetConfig, Family
-from dgfpgd.data import load_dataset, sample_indices
-from dgfpgd.evaluate import build_attack_operators, predict, run_dir
-from dgfpgd.models import load_models
+from attack import DGFPGD, gabor_frame
+from config import Dataset, DatasetConfig, Family
+from data import load_dataset, sample_indices
+from evaluate import build_attack_operators, predict, run_dir
+from models import load_models
 
 log = logging.getLogger(__name__)
 

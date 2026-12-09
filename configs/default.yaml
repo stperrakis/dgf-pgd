@@ -5,12 +5,12 @@
 # with `--config path/to/file.yaml`. Relative paths are taken from the repository root.
 
 paths:
-  models_dir: ~/.cache/torch        # cache of the model weights
+  models_dir: models                # cache of the model weights (downloaded on first use)
   output_dir: results
 
 datasets:
   cifar100:
-    data_dir: data                  # downloaded automatically if absent
+    data_dir: data/cifar100         # downloaded automatically if absent
     image_size: 32
     gabor_lattice: {a: 1, b: 16, window: Hann}   # spatial and frequency steps, window
     attack:
@@ -56,7 +56,7 @@ datasets:
         - Pang2022Robustness_WRN28_10
 
   imagenet:
-    data_dir: /home/blue/Desktop/my project/code/neurips/data/imagenet   # holds val/<wnid>/*.JPEG
+    data_dir: data/imagenet         # holds val/<wnid>/*.JPEG (not downloaded: see README)
     image_size: 224
     gabor_lattice: {a: 1, b: 112, window: Hann}
     attack:

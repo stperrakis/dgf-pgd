@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 import torch  # noqa: E402
 
-from dgfpgd.config import (  # noqa: E402
+from config import (  # noqa: E402
     DEFAULT_CONFIG,
     Config,
     ConfigError,
@@ -170,7 +170,7 @@ def apply_overrides(config: DatasetConfig, args: argparse.Namespace) -> DatasetC
 
 
 def run_evaluate(config: Config, args: argparse.Namespace) -> int:
-    from dgfpgd.evaluate import evaluate
+    from evaluate import evaluate
 
     if args.dataset not in config.datasets:
         log.error("%s has no settings for %s", args.config, args.dataset)
@@ -190,7 +190,7 @@ def run_evaluate(config: Config, args: argparse.Namespace) -> int:
 
 
 def run_reproduce(config: Config, args: argparse.Namespace) -> int:
-    from dgfpgd.reproduce import reproduce
+    from reproduce import reproduce
 
     if args.dataset not in config.datasets:
         log.error("%s has no settings for %s", args.config, args.dataset)
@@ -213,8 +213,8 @@ def run_reproduce(config: Config, args: argparse.Namespace) -> int:
 
 
 def run_figure(config: Config, args: argparse.Namespace) -> int:
-    from dgfpgd.evaluate import default_figure_model
-    from dgfpgd.figure import make_figure
+    from evaluate import default_figure_model
+    from figure import make_figure
 
     if args.dataset not in config.datasets:
         log.error("%s has no settings for %s", args.config, args.dataset)
@@ -234,7 +234,7 @@ def run_figure(config: Config, args: argparse.Namespace) -> int:
 
 
 def run_download(config: Config, args: argparse.Namespace) -> int:
-    from dgfpgd.download import download
+    from download import download
 
     models_dir = args.models_dir or config.models_dir
     attempted, failed = download(config.datasets, args.dataset, args.family, models_dir)

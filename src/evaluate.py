@@ -18,10 +18,10 @@ import torch
 from torch import Tensor, nn
 from torch.utils.data import DataLoader
 
-from dgfpgd.attack import DGFPGD, GaborOperators, build_operators
-from dgfpgd.config import Dataset, DatasetConfig, Family
-from dgfpgd.data import load_data
-from dgfpgd.models import load_models
+from attack import DGFPGD, GaborOperators, build_operators
+from config import Dataset, DatasetConfig, Family
+from data import load_data
+from models import load_models
 
 log = logging.getLogger(__name__)
 
@@ -158,7 +158,7 @@ def evaluate(
     if summary["mean_transfer_asr"] is not None:
         log.info("mean transfer ASR: %.1f%%", summary["mean_transfer_asr"])
     if figure:
-        from dgfpgd.figure import make_figure  # figure.py imports this module
+        from figure import make_figure  # figure.py imports this module
 
         name = figure_model or default_figure_model(config, family)
         if name not in models:

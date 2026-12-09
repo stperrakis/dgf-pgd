@@ -10,7 +10,7 @@ import torch
 import torchvision
 from torch import Tensor, nn
 
-from dgfpgd.config import Dataset, DatasetConfig, Family, Normalization
+from config import Dataset, DatasetConfig, Family, Normalization
 
 log = logging.getLogger(__name__)
 

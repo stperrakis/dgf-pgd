@@ -16,7 +16,7 @@ from typing import Any
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]  # src/config.py -> repository root
 DEFAULT_CONFIG = ROOT / "configs" / "default.yaml"
 WINDOWS = ("Hann",)
 

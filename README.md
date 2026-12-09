@@ -49,11 +49,20 @@ pip install git+https://github.com/RobustBench/robustbench.git   # for the robus
 Python ≥ 3.10 and PyTorch ≥ 2.1 are required. Model weights are fetched from their original
 sources (torchvision, [pytorch-cifar-models](https://github.com/chenyaofo/pytorch-cifar-models),
 [RobustBench](https://github.com/RobustBench/robustbench)) on first use and are not
-redistributed here. CIFAR-100 is downloaded automatically; for ImageNet, set `data_dir` under
-`imagenet` in [`configs/default.yaml`](configs/default.yaml) to the folder holding
-`val/<wnid>/*.JPEG`.
+redistributed here. All paths in [`configs/default.yaml`](configs/default.yaml) are relative to
+the repository root:
 
-## Reproducing the paper
+```
+data/cifar100/     CIFAR-100, downloaded automatically
+data/imagenet/     ImageNet validation set: val/<wnid>/*.JPEG (not downloaded; a symlink works)
+models/            model weights, downloaded on first use
+results/           one folder per run
+```
+
+To use files kept elsewhere, link them (`ln -s /path/to/imagenet data/imagenet`) or pass
+`--data-dir` / `--models-dir`.
+
+## Running the experiments
 
 One command per dataset:
 
@@ -61,40 +70,6 @@ One command per dataset:
 python main.py reproduce --dataset cifar100
 python main.py reproduce --dataset imagenet
 ```
-
-| Figure | ImageNet | CIFAR-100 |
-|---|---|---|
-| Fig. 3 (Table 1): ASR heatmaps | ε = 4/255 | ε = 8/255 |
-| Fig. 5 / 6: ASR heatmaps at twice ε | ε = 8/255 | ε = 16/255 |
-| Fig. 4 + 7: examples and spectrograms, pretrained | RegNet, ε = 8/255 | ResNet-44, ε = 16/255 |
-| Fig. 1 / 2: examples and spectrograms, RobustBench | MeanSparse ConvNeXt-L, ε = 8/255 | Chen2024 WRN-34-10, ε = 16/255 |
-
-Each setting gets a folder such as `results/imagenet_pretrained_eps4_g1_n1000/` with its ASR
-matrix (`asr.csv`, `asr.png`, `summary.json`) and 10 adversarial examples with their Gabor
-spectrograms (`figure_<model>.png`). `results/<dataset>_table1.csv` sets the mean transfer ASR
-next to Table 1 of the paper. Finished settings are skipped, so an interrupted run resumes
-(`--force` redoes them). Only the proposed attack is run: the AutoAttack and F-PGD baselines are
-not part of this repository.
-
-All settings live in [`configs/default.yaml`](configs/default.yaml):
-
-| Setting | CIFAR-100 | ImageNet |
-|---|---|---|
-| Image size | 32 × 32 | 224 × 224 |
-| Gabor lattice $`(a, b)`$, window | (1, 16), Hann | (1, 112), Hann |
-| Iterations $`K`$, step size $`\gamma`$ | 20, 0.1 | 20, 1.0 |
-| Samples, batch size | 1000, 32 | 1000, 48 |
-
-Mean transfer ASR (%) reported in Table 1 of the paper (ε = 4/255 on ImageNet, 8/255 on CIFAR-100):
-
-| Attack | ImageNet, pretrained | ImageNet, RobustBench | CIFAR-100, pretrained | CIFAR-100, RobustBench |
-|---|:---:|:---:|:---:|:---:|
-| **DGF-PGD** | **74.5** | **63.4** | **96.5** | **85.1** |
-| AutoAttack | 33.6 | 30.9 | 90.1 | 44.4 |
-| F-PGD | 32.8 | 32.1 | 74.2 | 46.0 |
-
-`main.py` also has `evaluate` (one ASR matrix), `figure` (one example grid) and `download`
-(all weights, for offline runs) subcommands; see `python main.py <command> --help`.
 
 ## Using the attack
 

@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from dgfpgd.data import IMAGENET_WNIDS, ImageNetVal, imagenet_class_indices
+from data import IMAGENET_WNIDS, ImageNetVal, imagenet_class_indices
 
 
 def make_val(root: Path, wnids: list[str]) -> Path:

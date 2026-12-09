@@ -16,7 +16,7 @@ assembled as in the authors' ``eval_transferability_cifar100.py`` /
 Example::
 
     python evaluate_transforms.py --dataset imagenet --epsilon 4 \
-        --data-dir /path/to/imagenet --models-dir ~/.cache/torch
+        --data-dir data/imagenet --models-dir models
 """
 
 from __future__ import annotations
