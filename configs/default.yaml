@@ -1,0 +1,111 @@
+# Default configuration: the experimental settings and models of the paper.
+#
+# `python main.py evaluate --dataset imagenet` runs with these settings; any of them can be
+# overridden on the command line (see `python main.py evaluate --help`), or use another file
+# with `--config path/to/file.yaml`. Relative paths are taken from the repository root.
+
+paths:
+  models_dir: ~/.cache/torch        # cache of the model weights
+  output_dir: results
+
+datasets:
+  cifar100:
+    data_dir: data                  # downloaded automatically if absent
+    image_size: 32
+    gabor_lattice: {a: 1, b: 16, window: Hann}   # spatial and frequency steps, window
+    attack:
+      epsilon: 8                    # l_inf attack level, in units of 1/255
+      step_size: 0.1                # step size gamma
+      steps: 20                     # iterations K
+    run:
+      num_samples: 1000
+      batch_size: 32
+      num_workers: 4
+      seed: 0
+    # Figures of the paper, made by `python main.py reproduce --dataset cifar100`.
+    paper:
+      num_images: 10                # columns of the example figures
+      transfer:                     # ASR heatmaps, pretrained and RobustBench models
+        - {name: fig3b, epsilon: 8, paper_mean_transfer: {pretrained: 96.5, robustbench: 85.1}}
+        - {name: fig6, epsilon: 16}
+      examples:                     # adversarial examples + Gabor spectrograms
+        - {name: fig4b_fig7b, family: pretrained, model: resnet44, epsilon: 16}
+        - {name: fig2, family: robustbench, model: Chen2024Data_WRN_34_10, epsilon: 16}
+    # Input normalisation of the "pretrained" models (RobustBench models normalise inside).
+    normalization:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+    models:
+      pretrained:                   # github.com/chenyaofo/pytorch-cifar-models
+        - resnet44
+        - resnet56
+        - shufflenetv2_x2_0
+        - shufflenetv2_x0_5
+        - mobilenetv2_x0_75
+        - mobilenetv2_x1_0
+        - repvgg_a1
+        - repvgg_a2
+      robustbench:                  # RobustBench, Linf threat model
+        - Addepalli2021Towards_WRN34
+        - Amini2024MeanSparse_S-WRN-70-16
+        - Bai2023Improving_trades
+        - Chen2024Data_WRN_34_10
+        - Cui2023Decoupled_WRN-34-10
+        - Jia2022LAS-AT_34_10
+        - Debenedetti2022Light_XCiT-L12
+        - Pang2022Robustness_WRN28_10
+
+  imagenet:
+    data_dir: /home/blue/Desktop/my project/code/neurips/data/imagenet   # holds val/<wnid>/*.JPEG
+    image_size: 224
+    gabor_lattice: {a: 1, b: 112, window: Hann}
+    attack:
+      epsilon: 4                    # 4/255
+      step_size: 1.0
+      steps: 20
+    run:
+      num_samples: 1000
+      batch_size: 48                # largest that fits a 12 GB GPU (64 runs out of memory)
+      num_workers: 10
+      seed: 0
+    # Figures of the paper, made by `python main.py reproduce --dataset imagenet`.
+    paper:
+      num_images: 10
+      transfer:
+        - {name: fig3a, epsilon: 4, paper_mean_transfer: {pretrained: 74.5, robustbench: 63.4}}
+        - {name: fig5, epsilon: 8}
+      examples:
+        - {name: fig4a_fig7a, family: pretrained, model: regnet_y_8gf, epsilon: 8}
+        - {name: fig1, family: robustbench, model: Amini2024MeanSparse_ConvNeXt-L, epsilon: 8}
+    normalization:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+    models:
+      pretrained:                   # torchvision, weights listed below
+        - resnet50
+        - densenet121
+        - mobilenet_v2
+        - efficientnet_b0
+        - googlenet
+        - maxvit_t
+        - mnasnet1_0
+        - regnet_y_8gf
+      robustbench:
+        - Amini2024MeanSparse_ConvNeXt-L
+        - Bai2024MixedNUTS
+        - Debenedetti2022Light_XCiT-M12
+        - Engstrom2019Robustness
+        - Liu2023Comprehensive_ConvNeXt-B
+        - RodriguezMunoz2024Characterizing_Swin-B
+        - Salman2020Do_R50
+        - Singh2023Revisiting_ViT-B-ConvStem
+    # torchvision weights of each pretrained ImageNet model.
+    torchvision_weights:
+      resnet50: IMAGENET1K_V2
+      densenet121: IMAGENET1K_V1
+      mobilenet_v2: IMAGENET1K_V2
+      efficientnet_b0: IMAGENET1K_V1
+      googlenet: IMAGENET1K_V1
+      maxvit_t: IMAGENET1K_V1
+      mnasnet1_0: IMAGENET1K_V1
+      regnet_y_8gf: IMAGENET1K_V2

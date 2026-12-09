@@ -2,7 +2,7 @@ import pytest
 import torch
 from torch import nn
 
-from dgf_pgd import (
+from dgfpgd.attack import (
     DGFPGD,
     build_operators,
     coherence_weights,

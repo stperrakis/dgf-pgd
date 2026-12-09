@@ -1,6 +1,7 @@
 torch>=2.1
 torchvision>=0.16
 matplotlib
+pyyaml
 pytest
 
 # Only needed for --family robustbench:
