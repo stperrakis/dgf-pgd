@@ -103,11 +103,11 @@ tests/                  python -m pytest
 ## Citation
 
 ```bibtex
-@article{kouni2026frame,
-  title   = {Frame the adversary: a structure-aware attack methodology},
-  author  = {Kouni, Vicky and Perrakis, Stelios and Bach, Francis and Frossard, Pascal and Chevaleyre, Yann},
-  journal = {arXiv preprint arXiv:2609.31128},
-  year    = {2026}
+@inproceedings{kouni:hal-05790109,
+  TITLE = {{Frame the adversary: a structure-aware attack methodology}},
+  AUTHOR = {Kouni, Vicky and Perrakis, Stelios and Bach, Francis and Frossard, Pascal and Chevaleyre, Yann},
+  BOOKTITLE = {{NeurIPS 2026  - 40th Conference on Neural Information Processing System}},
+  YEAR = {2026},
 }
 ```
 
