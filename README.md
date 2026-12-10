@@ -1,13 +1,15 @@
 # Frame the adversary: a structure-aware attack methodology
 
-[![arXiv](https://img.shields.io/badge/arXiv-2609.31128-b31b1b.svg)](https://arxiv.org/abs/2609.31128)
+[![NeurIPS 2026](https://img.shields.io/badge/NeurIPS-2026-4b44ce.svg)](https://hal.science/hal-05790109)
+[![HAL](https://img.shields.io/badge/HAL-hal--05790109-b03532.svg)](https://hal.science/hal-05790109)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Official PyTorch implementation of **DGF-PGD**, the adversarial attack introduced in
 
 > **Frame the adversary: a structure-aware attack methodology**<br>
 > Vicky Kouni, Stelios Perrakis, Francis Bach, Pascal Frossard, Yann Chevaleyre<br>
-> [arXiv:2609.31128](https://arxiv.org/abs/2609.31128)
+> NeurIPS 2026 - 40th Conference on Neural Information Processing Systems<br>
+> [HAL:hal-05790109](https://hal.science/hal-05790109)
 
 <p align="center">
   <img src="assets/teaser.png" width="90%" alt="Adversarial examples and perturbations of DGF-PGD, AutoAttack and F-PGD on ImageNet">

@@ -3,7 +3,9 @@
 Reference implementation of the attack introduced in
 
     V. Kouni, S. Perrakis, F. Bach, P. Frossard, Y. Chevaleyre.
-    "Frame the adversary: a structure-aware attack methodology", 2026.
+    "Frame the adversary: a structure-aware attack methodology",
+    NeurIPS 2026 - 40th Conference on Neural Information Processing Systems, 2026.
+    https://hal.science/hal-05790109
 
 The perturbation of every image channel is constrained to the ellipsoid
 
